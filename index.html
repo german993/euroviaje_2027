@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euroviaje 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1A2B4A;
+  --navy-mid: #243660;
+  --gold: #C9973A;
+  --gold-light: #E8B86D;
+  --cream: #F7F4EE;
+  --white: #FFFFFF;
+  --gray: #6B7A8D;
+  --green: #2D6A4F;
+  --green-light: #52B788;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--navy); overflow-x:hidden; }
+
+/* HERO */
+.hero {
+  min-height:100vh; background:var(--navy);
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:4rem 3rem; position:relative; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 70% 60% at 85% 20%, #2C4470 0%, transparent 55%),
+              radial-gradient(ellipse 50% 70% at 10% 90%, #0d1a2e 0%, transparent 60%);
+}
+.hero-grid {
+  position:absolute; inset:0;
+  background-image: linear-gradient(rgba(201,151,58,0.06) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(201,151,58,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-number {
+  position:absolute; right:-0.05em; top:-0.15em;
+  font-family:'Playfair Display',serif; font-size:clamp(12rem,25vw,22rem);
+  font-weight:900; color:rgba(255,255,255,0.03); line-height:1; pointer-events:none;
+  letter-spacing:-0.05em;
+}
+.hero-content { position:relative; z-index:2; max-width:1000px; }
+.hero-eyebrow {
+  font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--gold); font-weight:500; margin-bottom:1.5rem;
+  opacity:0; animation:fadeUp 0.7s 0.2s forwards;
+}
+.hero-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.5rem,9vw,8rem); font-weight:900;
+  color:var(--white); line-height:0.95; margin-bottom:2rem;
+  opacity:0; animation:fadeUp 0.7s 0.35s forwards;
+}
+.hero-title em { font-style:italic; color:var(--gold-light); }
+.hero-meta {
+  display:flex; gap:3rem; flex-wrap:wrap;
+  opacity:0; animation:fadeUp 0.7s 0.5s forwards;
+}
+.hero-meta-item { display:flex; flex-direction:column; gap:0.2rem; }
+.hero-meta-label { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.35); }
+.hero-meta-value { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--white); font-weight:700; }
+.hero-flags {
+  display:flex; gap:0.75rem; margin-top:2.5rem; flex-wrap:wrap;
+  opacity:0; animation:fadeUp 0.7s 0.65s forwards;
+}
+.flag-pill {
+  display:flex; align-items:center; gap:0.45rem;
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  border-radius:100px; padding:0.4rem 1rem; font-size:0.8rem;
+  color:rgba(255,255,255,0.7); transition:all 0.2s; cursor:default;
+}
+.flag-pill:hover { background:rgba(201,151,58,0.15); border-color:rgba(201,151,58,0.4); color:var(--white); }
+
+/* NAV */
+nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(26,43,74,0.96); backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,151,58,0.15);
+}
+.nav-inner {
+  max-width:1200px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0.8rem 2rem;
+}
+.nav-brand { font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold); font-weight:700; text-decoration:none; }
+.nav-links { display:flex; gap:0.2rem; list-style:none; }
+.nav-links a {
+  padding:0.35rem 0.75rem; font-size:0.78rem; color:rgba(255,255,255,0.55);
+  text-decoration:none; border-radius:6px; transition:all 0.2s;
+}
+.nav-links a:hover { color:var(--gold); background:rgba(201,151,58,0.1); }
+
+/* SECTIONS */
+.section { max-width:1200px; margin:0 auto; padding:6rem 2rem; }
+.section-dark { background:var(--navy); padding:6rem 2rem; }
+.section-dark .inner { max-width:1200px; margin:0 auto; }
+.s-label { font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:0.6rem; }
+.s-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:700; color:var(--navy); line-height:1.1; margin-bottom:3rem; }
+.s-title em { font-style:italic; color:var(--gold); }
+.s-title-light { color:var(--white); }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity 0.55s, transform 0.55s; }
+.reveal.visible { opacity:1; transform:none; }
+
+/* ITINERARIO GENERAL */
+.overview-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:1rem; }
+.ov-card {
+  background:var(--white); border-radius:14px; padding:1.5rem;
+  border-left:3px solid var(--accent);
+  box-shadow:0 2px 16px rgba(26,43,74,0.06);
+  transition:transform 0.2s, box-shadow 0.2s; cursor:default;
+}
+.ov-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(26,43,74,0.1); }
+.ov-card-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:0.75rem; }
+.ov-city { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--navy); }
+.ov-emoji { font-size:1.6rem; opacity:0.6; }
+.ov-dates { font-size:0.8rem; color:var(--gray); margin-bottom:0.6rem; }
+.ov-badge {
+  display:inline-block; font-size:0.72rem; font-weight:600;
+  padding:0.2rem 0.65rem; border-radius:100px;
+  background:color-mix(in srgb, var(--accent) 12%, transparent);
+  color:var(--accent);
+}
+.stpatrick {
+  background:linear-gradient(135deg, #1e5631, #27ae60);
+  border-radius:12px; padding:1.25rem 1.75rem;
+  display:flex; align-items:center; gap:1rem; margin-top:1.25rem;
+  box-shadow:0 4px 20px rgba(39,174,96,0.25);
+}
+.stpatrick-icon { font-size:2rem; }
+.stpatrick strong { display:block; color:white; font-size:0.95rem; font-family:'Playfair Display',serif; }
+.stpatrick span { color:rgba(255,255,255,0.8); font-size:0.82rem; }
+
+/* IRLANDA DIA A DIA */
+.ireland-section { background:var(--cream); }
+.phase-block { margin-bottom:3rem; }
+.phase-header {
+  display:flex; align-items:center; gap:1rem; margin-bottom:1.25rem;
+  padding-bottom:0.75rem; border-bottom:1px solid rgba(26,43,74,0.1);
+}
+.phase-icon { font-size:1.5rem; }
+.phase-title { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:700; color:var(--navy); }
+.phase-dates { font-size:0.8rem; color:var(--gray); margin-left:auto; }
+.phase-transport {
+  display:inline-flex; align-items:center; gap:0.35rem;
+  font-size:0.72rem; font-weight:600; padding:0.2rem 0.6rem;
+  border-radius:100px; margin-left:0.5rem;
+}
+.t-train { background:rgba(26,111,181,0.1); color:#1a6fb5; }
+.t-car { background:rgba(201,151,58,0.1); color:#a07020; }
+.t-walk { background:rgba(45,106,79,0.1); color:#2d6a4f; }
+
+.days-list { display:flex; flex-direction:column; gap:0.6rem; }
+.day-row {
+  display:grid; grid-template-columns:80px 1fr;
+  gap:1rem; align-items:start;
+  background:var(--white); border-radius:10px; padding:1rem 1.25rem;
+  box-shadow:0 1px 8px rgba(26,43,74,0.05);
+  transition:box-shadow 0.2s;
+}
+.day-row:hover { box-shadow:0 4px 16px rgba(26,43,74,0.09); }
+.day-row.highlight { border-left:3px solid var(--green-light); }
+.day-date {
+  font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:700;
+  color:var(--gold); line-height:1.2;
+}
+.day-date span { display:block; font-size:0.7rem; color:var(--gray); font-family:'DM Sans',sans-serif; font-weight:400; }
+.day-content { }
+.day-title { font-size:0.9rem; font-weight:500; color:var(--navy); margin-bottom:0.2rem; }
+.day-detail { font-size:0.8rem; color:var(--gray); line-height:1.5; }
+.day-tags { display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.4rem; }
+.day-tag {
+  font-size:0.68rem; padding:0.15rem 0.5rem; border-radius:100px;
+  background:var(--cream); color:var(--gray); border:1px solid rgba(26,43,74,0.08);
+}
+
+/* TRASLADOS */
+.transfers-table { width:100%; border-collapse:collapse; }
+.transfers-table th {
+  text-align:left; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--gold); padding:0.6rem 1rem; border-bottom:1px solid rgba(201,151,58,0.2);
+  font-weight:500;
+}
+.transfers-table td { padding:1rem; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.88rem; }
+.transfers-table tr:hover td { background:rgba(255,255,255,0.03); }
+.td-route { color:var(--white); font-weight:500; }
+.td-op { color:rgba(255,255,255,0.4); font-size:0.75rem; display:block; margin-top:0.15rem; }
+.td-mode {
+  display:inline-flex; align-items:center; gap:0.35rem; font-size:0.75rem; font-weight:600;
+  padding:0.25rem 0.7rem; border-radius:100px; white-space:nowrap;
+}
+.m-flight { background:rgba(192,57,43,0.15); color:#e07070; border:1px solid rgba(192,57,43,0.2); }
+.m-train { background:rgba(26,111,181,0.15); color:#70aee0; border:1px solid rgba(26,111,181,0.2); }
+.m-eurostar { background:rgba(22,160,133,0.15); color:#70d0c0; border:1px solid rgba(22,160,133,0.2); }
+.td-dur { color:rgba(255,255,255,0.45); font-size:0.82rem; white-space:nowrap; }
+.td-price { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; color:var(--gold-light); white-space:nowrap; }
+.transfer-total {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1rem 1rem; background:rgba(201,151,58,0.1);
+  border:1px solid rgba(201,151,58,0.2); border-radius:10px; margin-top:1rem;
+}
+.transfer-total span { font-size:0.82rem; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:0.05em; }
+.transfer-total strong { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--gold); }
+
+/* CUANDO RESERVAR */
+.reservas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.1rem; }
+.res-card {
+  background:var(--white); border-radius:14px; padding:1.5rem;
+  border-top:3px solid var(--accent);
+  box-shadow:0 2px 16px rgba(26,43,74,0.06);
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.res-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(26,43,74,0.1); }
+.res-badge {
+  display:inline-block; font-size:0.7rem; font-weight:700; letter-spacing:0.08em;
+  text-transform:uppercase; padding:0.25rem 0.7rem; border-radius:100px; margin-bottom:0.8rem;
+  background:color-mix(in srgb, var(--accent) 10%, transparent); color:var(--accent);
+}
+.res-route { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--navy); margin-bottom:0.5rem; }
+.res-body { font-size:0.82rem; color:var(--gray); line-height:1.6; margin-bottom:1rem; }
+.res-link {
+  display:inline-flex; align-items:center; gap:0.3rem; font-size:0.78rem; font-weight:600;
+  color:var(--navy); text-decoration:none; background:var(--cream);
+  padding:0.35rem 0.8rem; border-radius:7px; transition:all 0.2s; margin-right:0.4rem; margin-top:0.2rem;
+}
+.res-link:hover { background:var(--navy); color:var(--gold); }
+
+/* PRESUPUESTO */
+.budget-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.25rem; }
+.budget-card {
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px; padding:1.75rem; transition:background 0.2s;
+}
+.budget-card:hover { background:rgba(255,255,255,0.08); }
+.bc-label { font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:0.6rem; }
+.bc-items { font-size:0.85rem; color:rgba(255,255,255,0.6); line-height:1.8; margin-bottom:0.75rem; }
+.bc-amount { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:700; color:var(--gold-light); }
+.bc-note { font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:0.2rem; }
+.budget-total-box {
+  background:linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  border-radius:14px; padding:2rem 2.5rem;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+}
+.bt-label { font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(26,43,74,0.65); }
+.bt-sub { font-size:0.82rem; color:rgba(26,43,74,0.5); margin-top:0.2rem; }
+.bt-amount { font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:900; color:var(--navy); }
+
+/* FOOTER */
+footer { background:#0d1520; padding:3rem 2rem; text-align:center; }
+.footer-title { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold); margin-bottom:0.5rem; }
+.footer-route { font-size:0.8rem; color:rgba(255,255,255,0.25); line-height:1.8; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+
+@media(max-width:700px) {
+  .hero { padding:3rem 1.5rem; }
+  .hero-meta { gap:1.5rem; }
+  .budget-cards { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .day-row { grid-template-columns:60px 1fr; }
+  .transfers-table td:nth-child(3), .transfers-table th:nth-child(3) { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-number">27</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Viaje · Marzo — Abril 2027</p>
+    <h1 class="hero-title"><em>Euroviaje</em><br>2027</h1>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Salida</span>
+        <span class="hero-meta-value">13 Mar 2027</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Regreso</span>
+        <span class="hero-meta-value">13 Abr 2027</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Duración</span>
+        <span class="hero-meta-value">31 días</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Países</span>
+        <span class="hero-meta-value">6 destinos</span>
+      </div>
+    </div>
+    <div class="hero-flags">
+      <span class="flag-pill">🇮🇪 Irlanda</span>
+      <span class="flag-pill">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escocia</span>
+      <span class="flag-pill">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</span>
+      <span class="flag-pill">🇧🇪 Bélgica</span>
+      <span class="flag-pill">🇳🇱 Países Bajos</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">Euroviaje 2027</a>
+    <ul class="nav-links">
+      <li><a href="#overview">Itinerario</a></li>
+      <li><a href="#irlanda">Irlanda</a></li>
+      <li><a href="#escocia">Escocia</a></li>
+      <li><a href="#londres">Londres</a></li>
+      <li><a href="#belgica">Bélgica</a></li>
+      <li><a href="#amsterdam">Ámsterdam</a></li>
+      <li><a href="#traslados">Traslados</a></li>
+      <li><a href="#reservas">Reservas</a></li>
+      <li><a href="#presupuesto">Presupuesto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <p class="s-label reveal">Planificación general</p>
+  <h2 class="s-title reveal">Itinerario <em>General</em></h2>
+  <div class="overview-grid">
+    <div class="ov-card reveal" style="--accent:#27AE60">
+      <div class="ov-card-top"><div class="ov-city">Irlanda</div><div class="ov-emoji">🇮🇪</div></div>
+      <div class="ov-dates">14 Mar – 28 Mar 2027</div>
+      <span class="ov-badge" style="--accent:#27AE60">13 noches</span>
+    </div>
+    <div class="ov-card reveal" style="--accent:#1A6FB5">
+      <div class="ov-card-top"><div class="ov-city">Glasgow + Edimburgo</div><div class="ov-emoji">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div></div>
+      <div class="ov-dates">28 Mar – 1 Abr 2027</div>
+      <span class="ov-badge" style="--accent:#1A6FB5">4–5 días</span>
+    </div>
+    <div class="ov-card reveal" style="--accent:#8E44AD">
+      <div class="ov-card-top"><div class="ov-city">Londres</div><div class="ov-emoji">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div></div>
+      <div class="ov-dates">1 – 4 Abr 2027</div>
+      <span class="ov-badge" style="--accent:#8E44AD">3 días</span>
+    </div>
+    <div class="ov-card reveal" style="--accent:#E67E22">
+      <div class="ov-card-top"><div class="ov-city">Bruselas + Brujas + Gante</div><div class="ov-emoji">🇧🇪</div></div>
+      <div class="ov-dates">4 – 7 Abr 2027</div>
+      <span class="ov-badge" style="--accent:#E67E22">3 noches</span>
+    </div>
+    <div class="ov-card reveal" style="--accent:#16A085">
+      <div class="ov-card-top"><div class="ov-city">Ámsterdam + Rotterdam</div><div class="ov-emoji">🇳🇱</div></div>
+      <div class="ov-dates">7 – 10 Abr 2027</div>
+      <span class="ov-badge" style="--accent:#16A085">3 noches</span>
+    </div>
+  </div>
+  <div class="stpatrick reveal">
+    <span class="stpatrick-icon">🍀</span>
+    <div>
+      <strong>17 de Marzo — Día de San Patricio en Dublín</strong>
+      <span>La fiesta nacional de Irlanda. Ciudad entera de verde, desfile por el centro y ambiente único.</span>
+    </div>
+  </div>
+</section>
+
+<!-- IRLANDA DIA A DIA -->
+<section class="section" id="irlanda" style="background:white; max-width:none; padding:6rem 2rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+  <p class="s-label reveal">Día a día</p>
+  <h2 class="s-title reveal">Irlanda · <em>13 Noches</em></h2>
+
+  <!-- DUBLIN -->
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🏙️</span>
+      <span class="phase-title">Dublín</span>
+      <span class="phase-transport t-walk">🚶 A pie</span>
+      <span class="phase-dates">14 – 19 Marzo · 5 noches</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">14 Mar<span>Lunes</span></div>
+        <div class="day-content">
+          <div class="day-title">✈️ Llegada a Dublín</div>
+          <div class="day-detail">Vuelo vía Madrid. Llegada al mediodía, check-in, descanso. Paseo liviano por el barrio del hotel para adaptarse.</div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">15 Mar<span>Martes</span></div>
+        <div class="day-content">
+          <div class="day-title">Trinity College, Temple Bar & Grafton Street</div>
+          <div class="day-detail">Book of Kells en Trinity College, Chester Beatty Library, paseo por Temple Bar y Grafton Street. Noche en pub de South William St.</div>
+          <div class="day-tags"><span class="day-tag">Historia</span><span class="day-tag">Cultura</span><span class="day-tag">Ciudad</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">16 Mar<span>Miércoles</span></div>
+        <div class="day-content">
+          <div class="day-title">🚂 Day trip: Trim Castle → Mullingar (raíces familiares)</div>
+          <div class="day-detail">Parada en Trim Castle de camino. Luego zona Emper/Westmeath: Kenny House, cementerio Thomas Kenny, iglesia parroquial con registros históricos, Lough Ennell. Vuelta a Dublín a la noche.</div>
+          <div class="day-tags"><span class="day-tag">Raíces familiares</span><span class="day-tag">Historia</span><span class="day-tag">Castillo</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">17 Mar<span>Jueves</span></div>
+        <div class="day-content">
+          <div class="day-title">🍀 Día de San Patricio · Aviva Stadium</div>
+          <div class="day-detail">Desfile por el centro, ciudad entera de verde. Si hay partido de rugby en el Aviva Stadium (Seis Naciones), este es el día ideal. Festejos toda la jornada.</div>
+          <div class="day-tags"><span class="day-tag">Fiesta Nacional</span><span class="day-tag">Rugby</span><span class="day-tag">Imperdible</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">18 Mar<span>Viernes</span></div>
+        <div class="day-content">
+          <div class="day-title">Guinness Storehouse, Kilmainham Gaol & Aviva</div>
+          <div class="day-detail">Guinness Storehouse, Kilmainham Gaol, Phoenix Park. Tour del Aviva Stadium si no hubo partido el día anterior.</div>
+          <div class="day-tags"><span class="day-tag">Historia</span><span class="day-tag">Rugby</span><span class="day-tag">Cultura</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">19 Mar<span>Sábado</span></div>
+        <div class="day-content">
+          <div class="day-title">🚂 Dublín → Kilkenny</div>
+          <div class="day-detail">Mañana libre en Dublín. Tren a Kilkenny tarde (1h 30m). Llegada y primer paseo por el Castillo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KILKENNY -->
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🏰</span>
+      <span class="phase-title">Kilkenny</span>
+      <span class="phase-transport t-walk">🚶 A pie</span>
+      <span class="phase-dates">19 – 20 Marzo · 1 noche</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">19 Mar<span>Sábado</span></div>
+        <div class="day-content">
+          <div class="day-title">Llegada · Castillo de Kilkenny & Medieval Mile</div>
+          <div class="day-detail">Paseo por el Castillo y el Medieval Mile. Cena en el centro medieval.</div>
+          <div class="day-tags"><span class="day-tag">Medieval</span><span class="day-tag">Historia</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">20 Mar<span>Domingo</span></div>
+        <div class="day-content">
+          <div class="day-title">Smithwick's Experience & 🚂 a Killarney</div>
+          <div class="day-detail">Smithwick's Experience mañana, St. Canice's Cathedral. Tren a Killarney tarde (~3-4h con cambio).</div>
+          <div class="day-tags"><span class="day-tag">Cerveza artesanal</span><span class="day-tag">Arquitectura</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KILLARNEY -->
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🌊</span>
+      <span class="phase-title">Killarney</span>
+      <span class="phase-transport t-car">🚗 Auto alquilado</span>
+      <span class="phase-dates">20 – 23 Marzo · 3 noches</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">20 Mar<span>Domingo</span></div>
+        <div class="day-content">
+          <div class="day-title">Llegada · Retirar auto · Descanso</div>
+          <div class="day-detail">Llegada en tren, retirar auto alquilado, instalarse. Paseo liviano por Killarney town.</div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">21 Mar<span>Lunes</span></div>
+        <div class="day-content">
+          <div class="day-title">🚗 Ring of Kerry completo</div>
+          <div class="day-detail">Ruta costera de ~170km. Kenmare, Waterville, Cahersiveen. Paisajes atlánticos impresionantes. Día entero en la ruta.</div>
+          <div class="day-tags"><span class="day-tag">Naturaleza</span><span class="day-tag">Costa</span><span class="day-tag">Imperdible</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">22 Mar<span>Martes</span></div>
+        <div class="day-content">
+          <div class="day-title">🚗 Península de Dingle</div>
+          <div class="day-detail">Slea Head Drive con vistas tremendas al Atlántico. Pueblo de Dingle, acantilados, paisaje más auténtico y compacto que Kerry.</div>
+          <div class="day-tags"><span class="day-tag">Naturaleza</span><span class="day-tag">Costa</span><span class="day-tag">Auténtico</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">23 Mar<span>Miércoles</span></div>
+        <div class="day-content">
+          <div class="day-title">🚗 Killarney National Park → Cliffs of Moher → Galway</div>
+          <div class="day-detail">Mañana en Killarney National Park y Muckross House. Ruta hacia Galway vía Cliffs of Moher y el Burren. Llegada a Galway a la tarde.</div>
+          <div class="day-tags"><span class="day-tag">Naturaleza</span><span class="day-tag">Acantilados</span><span class="day-tag">Burren</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALWAY -->
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🏔️</span>
+      <span class="phase-title">Galway</span>
+      <span class="phase-transport t-car">🚗 Auto alquilado</span>
+      <span class="phase-dates">23 – 25 Marzo · 2 noches</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">23 Mar<span>Miércoles</span></div>
+        <div class="day-content">
+          <div class="day-title">Llegada tras Cliffs of Moher</div>
+          <div class="day-detail">Tarde libre en Galway. Latin Quarter, Shop Street, Spanish Arch. Atardecer en Salthill mirando el Atlántico.</div>
+          <div class="day-tags"><span class="day-tag">Ciudad</span><span class="day-tag">Gastronomía</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">24 Mar<span>Jueves</span></div>
+        <div class="day-content">
+          <div class="day-title">🚗 Connemara</div>
+          <div class="day-detail">Kylemore Abbey, Connemara National Park, Sky Road en Clifden. Lagos, montañas y ovejas por todos lados.</div>
+          <div class="day-tags"><span class="day-tag">Naturaleza</span><span class="day-tag">Abadía</span><span class="day-tag">Imperdible</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">25 Mar<span>Viernes</span></div>
+        <div class="day-content">
+          <div class="day-title">Mañana libre · 🚗 Ruta norte vía Athlone & Clonmacnoise</div>
+          <div class="day-detail">Mañana libre en Galway. Tarde: ruta norte con parada en Athlone Castle (río Shannon) y Clonmacnoise (ruinas monásticas con cruces celtas, siglo VI). Alojamiento cerca de Bushmills o Ballycastle.</div>
+          <div class="day-tags"><span class="day-tag">Historia</span><span class="day-tag">Cruces celtas</span><span class="day-tag">Monasterio</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIANT'S CAUSEWAY -->
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🌋</span>
+      <span class="phase-title">Giant's Causeway</span>
+      <span class="phase-transport t-car">🚗 Auto alquilado</span>
+      <span class="phase-dates">26 Marzo · 1 día</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">26 Mar<span>Sábado</span></div>
+        <div class="day-content">
+          <div class="day-title">🚗 Giant's Causeway & Dark Hedges → Derry</div>
+          <div class="day-detail">Giant's Causeway mañana (formaciones de basalto hexagonal, Patrimonio UNESCO). Dark Hedges de paso. Tarde: llegada a Derry.</div>
+          <div class="day-tags"><span class="day-tag">Patrimonio UNESCO</span><span class="day-tag">Naturaleza</span><span class="day-tag">Imperdible</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DERRY -->
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🏛️</span>
+      <span class="phase-title">Derry (Londonderry)</span>
+      <span class="phase-transport t-walk">🚶 A pie</span>
+      <span class="phase-dates">26 – 27 Marzo · 1 noche</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">26 Mar<span>Sábado</span></div>
+        <div class="day-content">
+          <div class="day-title">Llegada · Murallas medievales & Bogside</div>
+          <div class="day-detail">Murallas medievales (las mejor conservadas de Irlanda), murales del Bogside y Free Derry Corner.</div>
+          <div class="day-tags"><span class="day-tag">Historia</span><span class="day-tag">Política</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">27 Mar<span>Domingo</span></div>
+        <div class="day-content">
+          <div class="day-title">Museum of Free Derry · 🚂 → Belfast</div>
+          <div class="day-detail">Museum of Free Derry mañana, Peace Bridge. Tren a Belfast (1h). Llegada y murales políticos de Falls Road y Shankill.</div>
+          <div class="day-tags"><span class="day-tag">Historia</span><span class="day-tag">Conflicto</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BELFAST -->
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🏙️</span>
+      <span class="phase-title">Belfast</span>
+      <span class="phase-transport t-walk">🚶 A pie</span>
+      <span class="phase-dates">27 – 28 Marzo · 1 noche</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">27 Mar<span>Domingo</span></div>
+        <div class="day-content">
+          <div class="day-title">Llegada · Murales políticos & Cathedral Quarter</div>
+          <div class="day-detail">Murales de Falls Road y Shankill (historia del conflicto), Cathedral Quarter y vida nocturna.</div>
+          <div class="day-tags"><span class="day-tag">Historia</span><span class="day-tag">Arte urbano</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">28 Mar<span>Lunes</span></div>
+        <div class="day-content">
+          <div class="day-title">Titanic Museum · ✈️ → Escocia</div>
+          <div class="day-detail">Titanic Belfast mañana (el museo más galardonado del mundo). Tarde: vuelo o ferry hacia Escocia.</div>
+          <div class="day-tags"><span class="day-tag">Museo</span><span class="day-tag">Historia</span><span class="day-tag">Imperdible</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</section>
+
+
+<!-- ESCOCIA DIA A DIA -->
+<section class="section" id="escocia" style="background:var(--cream); max-width:none; padding:6rem 2rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+  <p class="s-label reveal">Día a día</p>
+  <h2 class="s-title reveal">Escocia · <em>4 Noches</em></h2>
+
+  <!-- GLASGOW -->
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🏙️</span>
+      <span class="phase-title">Glasgow</span>
+      <span class="phase-transport t-walk">🚶 A pie</span>
+      <span class="phase-dates">28 – 30 Marzo · 2 noches</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">28 Mar<span>Lunes</span></div>
+        <div class="day-content">
+          <div class="day-title">✈️ Llegada desde Belfast · Merchant City & George Square</div>
+          <div class="day-detail">Vuelo o ferry desde Belfast. Llegada, instalarse. Paseo por Merchant City, George Square y el centro. Primera impresión de la ciudad más auténtica de Escocia.</div>
+          <div class="day-tags"><span class="day-tag">Ciudad</span><span class="day-tag">Llegada</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">29 Mar<span>Martes</span></div>
+        <div class="day-content">
+          <div class="day-title">Kelvingrove, West End & Street Art · Loch Lomond opcional</div>
+          <div class="day-detail">Kelvingrove Art Gallery mañana, paseo por el West End y street art del East End. Tarde opcional: Loch Lomond (30min en bus/auto), primer paisaje de las Highlands.</div>
+          <div class="day-tags"><span class="day-tag">Arte</span><span class="day-tag">Cultura</span><span class="day-tag">Naturaleza</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">30 Mar<span>Miércoles</span></div>
+        <div class="day-content">
+          <div class="day-title">🚂 Glasgow → Edimburgo</div>
+          <div class="day-detail">Mañana libre en Glasgow. Tren a Edimburgo (50min). Llegada, instalarse, primer paseo por el Royal Mile y Grassmarket.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIMBURGO -->
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🏰</span>
+      <span class="phase-title">Edimburgo</span>
+      <span class="phase-transport t-walk">🚶 A pie</span>
+      <span class="phase-dates">30 Marzo – 1 Abril · 2 noches</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">30 Mar<span>Miércoles</span></div>
+        <div class="day-content">
+          <div class="day-title">Llegada · Castillo de Edimburgo & Royal Mile</div>
+          <div class="day-detail">Castillo de Edimburgo, paseo por el Royal Mile hasta Holyrood Palace. Cena en el Grassmarket.</div>
+          <div class="day-tags"><span class="day-tag">Castillo</span><span class="day-tag">Historia</span><span class="day-tag">Imperdible</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">31 Mar<span>Jueves</span></div>
+        <div class="day-content">
+          <div class="day-title">Arthur's Seat, Holyrood Palace & Stirling Castle</div>
+          <div class="day-detail">Subida a Arthur's Seat mañana (volcán extinto, vistas panorámicas de la ciudad). Holyrood Palace. Tarde opcional: Stirling Castle (45min en tren), entre Glasgow y Edimburgo, historia jacobita.</div>
+          <div class="day-tags"><span class="day-tag">Naturaleza</span><span class="day-tag">Palacio</span><span class="day-tag">Vistas</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">1 Abr<span>Jueves</span></div>
+        <div class="day-content">
+          <div class="day-title">Barrio de Leith · 🚂 → Londres</div>
+          <div class="day-detail">Mañana en el barrio de Leith (puerto renovado, buen ambiente). Tren a Londres tarde (Lumo/LNER, ~4h 20m). Llegada a King's Cross.</div>
+          <div class="day-tags"><span class="day-tag">Ciudad</span><span class="day-tag">Tren</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</section>
+
+
+<!-- LONDRES DIA A DIA -->
+<section class="section" id="londres" style="background:white; max-width:none; padding:6rem 2rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+  <p class="s-label reveal">Día a día</p>
+  <h2 class="s-title reveal">Londres · <em>3 Noches</em></h2>
+
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+      <span class="phase-title">Londres</span>
+      <span class="phase-transport t-walk">🚶 A pie + metro</span>
+      <span class="phase-dates">1 – 4 Abril · 3 noches</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">1 Abr<span>Miércoles</span></div>
+        <div class="day-content">
+          <div class="day-title">🚂 Llegada desde Edimburgo · Londres Clásico</div>
+          <div class="day-detail">Tren desde Edimburgo a King's Cross (~4h 20m). Tarde: Westminster — Big Ben, Houses of Parliament, Westminster Abbey, Buckingham Palace. Noche: paseo por South Bank con vistas al Támesis.</div>
+          <div class="day-tags"><span class="day-tag">Icónicos</span><span class="day-tag">Historia</span><span class="day-tag">Ciudad</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">2 Abr<span>Jueves</span></div>
+        <div class="day-content">
+          <div class="day-title">Historia, Cultura & Borough Market</div>
+          <div class="day-detail">Tower of London y Tower Bridge mañana. Mediodía en Borough Market (el mejor mercado de comida de Londres). Tarde: British Museum — momias egipcias, Piedra Rosetta, frisos del Partenón (entrada gratuita). Noche en Soho o Covent Garden.</div>
+          <div class="day-tags"><span class="day-tag">Museo gratuito</span><span class="day-tag">Gastronomía</span><span class="day-tag">Historia</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">3 Abr<span>Viernes</span></div>
+        <div class="day-content">
+          <div class="day-title">Notting Hill, Hyde Park, Tate Modern & Shoreditch</div>
+          <div class="day-detail">Mañana en Notting Hill y Portobello Road Market. Hyde Park al mediodía. Tarde: Tate Modern (entrada gratuita) y Shoreditch — street art, mercados, ambiente joven. Noche en Camden o Brick Lane.</div>
+          <div class="day-tags"><span class="day-tag">Barrios</span><span class="day-tag">Arte</span><span class="day-tag">Mercados</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">4 Abr<span>Sábado</span></div>
+        <div class="day-content">
+          <div class="day-title">Portobello Road Market · 🚄 → Bruselas</div>
+          <div class="day-detail">Mañana: Portobello Road Market en su mejor día (sábado, todos los puestos abiertos), Oxford Street o Carnaby Street. Eurostar a Bruselas (~1h 53m).</div>
+          <div class="day-tags"><span class="day-tag">Mercado</span><span class="day-tag">Eurostar</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- BELGICA DIA A DIA -->
+<section class="section" id="belgica" style="background:var(--cream); max-width:none; padding:6rem 2rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+  <p class="s-label reveal">Día a día</p>
+  <h2 class="s-title reveal">Bélgica · <em>3 Noches en Bruselas</em></h2>
+
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🇧🇪</span>
+      <span class="phase-title">Bruselas · Base</span>
+      <span class="phase-transport t-train">🚂 Day trips en tren</span>
+      <span class="phase-dates">4 – 7 Abril · 3 noches</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">4 Abr<span>Sábado</span></div>
+        <div class="day-content">
+          <div class="day-title">🚄 Llegada desde Londres · Grand Place & Cerveza Belga</div>
+          <div class="day-detail">Llegada en Eurostar. Grand Place (una de las plazas más bellas de Europa), Manneken Pis, barrio Art Nouveau. Noche: Delirium Café — más de 2.000 cervezas belgas.</div>
+          <div class="day-tags"><span class="day-tag">Ciudad</span><span class="day-tag">Gastronomía</span><span class="day-tag">Imperdible</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">5 Abr<span>Domingo</span></div>
+        <div class="day-content">
+          <div class="day-title">🚂 Day trip a Brujas</div>
+          <div class="day-detail">Tren desde Bruselas (1h). Canales medievales, Markt Square, Basílica de la Santa Sangre, subir al Belfort. Chocolate y waffles belgas. Vuelta a Bruselas a la noche.</div>
+          <div class="day-tags"><span class="day-tag">Medieval</span><span class="day-tag">Canales</span><span class="day-tag">Imperdible</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">6 Abr<span>Lunes</span></div>
+        <div class="day-content">
+          <div class="day-title">🚂 Day trip a Gante</div>
+          <div class="day-detail">Tren desde Bruselas (30min). Graslei y Korenlei (muelles medievales), Castillo de los Condes, Sint-Baafskathedraal. Más auténtico y menos turístico que Brujas. Vuelta a Bruselas.</div>
+          <div class="day-tags"><span class="day-tag">Medieval</span><span class="day-tag">Auténtico</span><span class="day-tag">Historia</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">7 Abr<span>Martes</span></div>
+        <div class="day-content">
+          <div class="day-title">Atomium & Museos · 🚄 → Ámsterdam</div>
+          <div class="day-detail">Mañana: Atomium, barrio europeo, Musées Royaux des Beaux-Arts. Eurostar a Ámsterdam (~1h 52m).</div>
+          <div class="day-tags"><span class="day-tag">Arte</span><span class="day-tag">Arquitectura</span><span class="day-tag">Eurostar</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+
+<!-- AMSTERDAM DIA A DIA -->
+<section class="section" id="amsterdam" style="background:white; max-width:none; padding:6rem 2rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+  <p class="s-label reveal">Día a día</p>
+  <h2 class="s-title reveal">Países Bajos · <em>3 Noches</em></h2>
+
+  <div class="phase-block reveal">
+    <div class="phase-header">
+      <span class="phase-icon">🇳🇱</span>
+      <span class="phase-title">Ámsterdam · Base</span>
+      <span class="phase-transport t-train">🚂 Day trip en tren</span>
+      <span class="phase-dates">7 – 10 Abril · 3 noches</span>
+    </div>
+    <div class="days-list">
+      <div class="day-row">
+        <div class="day-date">7 Abr<span>Martes</span></div>
+        <div class="day-content">
+          <div class="day-title">🚄 Llegada desde Bruselas · Canales & Jordaan</div>
+          <div class="day-detail">Llegada en Eurostar desde Bruselas. Canales del centro, barrio Jordaan (el más bonito de la ciudad), Leidseplein. Noche en bares del Leidseplein o Rembrandtplein.</div>
+          <div class="day-tags"><span class="day-tag">Canales</span><span class="day-tag">Barrios</span><span class="day-tag">Ciudad</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">8 Abr<span>Miércoles</span></div>
+        <div class="day-content">
+          <div class="day-title">Rijksmuseum, Anne Frank Huis & De Pijp</div>
+          <div class="day-detail">Mañana: Rijksmuseum (Rembrandt, Vermeer — imperdible) o Anne Frank Huis (reservar con mucha anticipación). Tarde: barrio De Pijp, mercado Albert Cuyp, Heineken Experience.</div>
+          <div class="day-tags"><span class="day-tag">Museo</span><span class="day-tag">Historia</span><span class="day-tag">Imperdible</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">9 Abr<span>Jueves</span></div>
+        <div class="day-content">
+          <div class="day-title">🚂 Day trip a Rotterdam</div>
+          <div class="day-detail">Tren desde Ámsterdam (40min). Casas Cúbicas (Kubuswoningen), Markthal, puerto Erasmusbrug. Arquitectura moderna impresionante, completamente distinto a Ámsterdam. Muy poco turístico. Vuelta a Ámsterdam a la noche.</div>
+          <div class="day-tags"><span class="day-tag">Arquitectura moderna</span><span class="day-tag">Puerto</span><span class="day-tag">Auténtico</span></div>
+        </div>
+      </div>
+      <div class="day-row">
+        <div class="day-date">10 Abr<span>Viernes</span></div>
+        <div class="day-content">
+          <div class="day-title">Mañana libre · ✈️ Ámsterdam → Madrid → Montevideo</div>
+          <div class="day-detail">Mañana tranquila, últimas compras. Vuelo Ámsterdam → Madrid → Montevideo (Iberia). ¡Fin del Euroviaje 2027!</div>
+          <div class="day-tags"><span class="day-tag">Vuelo de vuelta</span><span class="day-tag">Iberia</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- TRASLADOS -->
+<div class="section-dark" id="traslados">
+  <div class="inner">
+    <p class="s-label reveal" style="color:var(--gold-light)">Logística</p>
+    <h2 class="s-title s-title-light reveal">Traslados entre <em style="color:var(--gold)">Países</em></h2>
+    <table class="transfers-table reveal">
+      <thead>
+        <tr>
+          <th>Ruta</th>
+          <th>Medio</th>
+          <th>Duración</th>
+          <th>Precio est.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="td-route">MVD → Dublín</span><span class="td-op">Vía Madrid · Iberia</span></td>
+          <td><span class="td-mode m-flight">✈ Vuelo</span></td>
+          <td class="td-dur">~16–18h total</td>
+          <td class="td-price">incl. en paquete</td>
+        </tr>
+        <tr>
+          <td><span class="td-route">Belfast → Glasgow</span><span class="td-op">Ryanair / ferry Stena Line</span></td>
+          <td><span class="td-mode m-flight">✈ Vuelo / ⛴ Ferry</span></td>
+          <td class="td-dur">1h / 2h 15m</td>
+          <td class="td-price">€30–70</td>
+        </tr>
+        <tr>
+          <td><span class="td-route">Glasgow → Edimburgo</span><span class="td-op">ScotRail · tren directo</span></td>
+          <td><span class="td-mode m-train">🚂 Tren</span></td>
+          <td class="td-dur">50min</td>
+          <td class="td-price">£10–20</td>
+        </tr>
+        <tr>
+          <td><span class="td-route">Edimburgo → Londres</span><span class="td-op">Lumo / LNER · reservar dic 2026</span></td>
+          <td><span class="td-mode m-train">🚂 Tren</span></td>
+          <td class="td-dur">4h 20m</td>
+          <td class="td-price">£20–90</td>
+        </tr>
+        <tr>
+          <td><span class="td-route">Londres → Bruselas</span><span class="td-op">Eurostar · St Pancras → Bruselas Midi</span></td>
+          <td><span class="td-mode m-eurostar">🚄 Eurostar</span></td>
+          <td class="td-dur">1h 53m</td>
+          <td class="td-price">£39+</td>
+        </tr>
+        <tr>
+          <td><span class="td-route">Bruselas → Ámsterdam</span><span class="td-op">Eurostar directo</span></td>
+          <td><span class="td-mode m-eurostar">🚄 Eurostar</span></td>
+          <td class="td-dur">1h 52m</td>
+          <td class="td-price">€34+</td>
+        </tr>
+        <tr>
+          <td><span class="td-route">Ámsterdam → MVD</span><span class="td-op">Escala en Barajas · Iberia · 10 Abril</span></td>
+          <td><span class="td-mode m-flight">✈ Vuelo</span></td>
+          <td class="td-dur">~16h total</td>
+          <td class="td-price">incl. en paquete</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="transfer-total reveal">
+      <span>Total traslados intermedios por persona</span>
+      <strong>~$140 – $270 USD</strong>
+    </div>
+  </div>
+</div>
+
+<!-- CUANDO RESERVAR -->
+<section class="section" id="reservas">
+  <p class="s-label reveal">Timing</p>
+  <h2 class="s-title reveal">Cuándo <em>Reservar</em></h2>
+  <div class="reservas-grid">
+    <div class="res-card reveal" style="--accent:#27AE60">
+      <span class="res-badge" style="--accent:#27AE60">🟢 Ya disponible</span>
+      <p class="res-route">Londres → Bruselas · Bruselas → Ámsterdam</p>
+      <p class="res-body">El Eurostar ya tiene tickets disponibles hasta el 17/3/2027. Comprarlo hoy puede ahorrar hasta un 30%. Sin costo adicional por equipaje.</p>
+      <a href="https://www.eurostar.com" target="_blank" class="res-link">eurostar.com →</a>
+    </div>
+    <div class="res-card reveal" style="--accent:#E67E22">
+      <span class="res-badge" style="--accent:#E67E22">🟡 Diciembre 2026</span>
+      <p class="res-route">Edimburgo → Londres</p>
+      <p class="res-body">Tickets Advance de Lumo y LNER salen ~12 semanas antes. Lumo desde £19.90 · LNER desde £34.40. Reservar apenas estén disponibles.</p>
+      <a href="https://www.lumo.co.uk" target="_blank" class="res-link">lumo.co.uk →</a>
+      <a href="https://www.lner.co.uk" target="_blank" class="res-link">lner.co.uk →</a>
+    </div>
+    <div class="res-card reveal" style="--accent:#C0392B">
+      <span class="res-badge" style="--accent:#C0392B">🔴 Prioridad alta</span>
+      <p class="res-route">Vuelos principales MVD ↔ Europa</p>
+      <p class="res-body">Marzo es temporada alta por San Patricio. Los vuelos a Dublín se disparan. Reservar el paquete Iberia lo antes posible.</p>
+      <a href="https://www.iberia.com" target="_blank" class="res-link">iberia.com →</a>
+    </div>
+    <div class="res-card reveal" style="--accent:#2471A3">
+      <span class="res-badge" style="--accent:#2471A3">💡 Consejo</span>
+      <p class="res-route">Eurostar — días más baratos</p>
+      <p class="res-body">Martes y miércoles son los días más económicos en Eurostar. Evitar viernes y domingos. El servicio "Snap" ofrece hasta 50% de descuento con horario flexible.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRESUPUESTO -->
+<div class="section-dark" id="presupuesto">
+  <div class="inner">
+    <p class="s-label reveal" style="color:var(--gold-light)">Estimación</p>
+    <h2 class="s-title s-title-light reveal">Presupuesto <em style="color:var(--gold)">de Vuelos</em></h2>
+    <div class="budget-cards reveal">
+      <div class="budget-card">
+        <p class="bc-label">Vuelos principales</p>
+        <p class="bc-items">MVD → Dublín (vía Madrid · Iberia)<br>Ámsterdam → Madrid → MVD (Iberia)</p>
+        <div class="bc-amount">$1.500</div>
+        <p class="bc-note">$1.500 USD por persona</p>
+      </div>
+      <div class="budget-card">
+        <p class="bc-label">Traslados intermedios</p>
+        <p class="bc-items">Belfast → Glasgow · Glasgow → Edimburgo<br>Edimburgo → Londres · Londres → Bruselas · Bruselas → Ámsterdam</p>
+        <div class="bc-amount">~$140–270</div>
+        <p class="bc-note">€130–250 por persona · ~$140–270 USD</p>
+      </div>
+    </div>
+    <div class="budget-total-box reveal">
+      <div>
+        <p class="bt-label">Total estimado en vuelos y trenes</p>
+        <p class="bt-sub">Por persona · reservando con anticipación</p>
+      </div>
+      <div class="bt-amount">$1.640–1.770</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-title">Euroviaje 2027</p>
+  <p class="footer-route">
+    Montevideo → Madrid → Dublín → Mullingar → Kilkenny → Killarney<br>
+    → Galway → Giant's Causeway → Derry → Belfast → Glasgow → Edimburgo → Londres → Bruselas → Brujas → Gante → Ámsterdam → Rotterdam → Montevideo
+  </p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 70);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

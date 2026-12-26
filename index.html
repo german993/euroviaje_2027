@@ -1661,5 +1661,69 @@ const obs = new IntersectionObserver((entries) => {
 }, { threshold: 0.08 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 </script>
+<!-- HOTELES: pegar justo antes de </body> -->
+<style>
+.hotel-box{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;background:var(--white);border:1px solid var(--gold);border-radius:10px;padding:0.8rem 1.25rem;margin-bottom:0.6rem;font-size:0.9rem}
+.hotel-box .res-link{margin:0}
+</style>
+<script>
+(function () {
+  const B = 'https://www.booking.com/hotel/';
+  const H = {
+    'Dublín': ['The Samuel Hotel', '14 – 18 Mar', 'ie/the-samuel.html'],
+    'Kilkenny': ['Club House Hotel', '18 – 19 Mar', 'ie/club-house-kilkenny.html'],
+    'Killarney': ['11 The Avenue', '19 – 21 Mar', 'ie/11-the-avenue.html'],
+    'Galway': ['Imperial Hotel', '21 – 23 Mar', 'ie/imperial-galway.html'],
+    'Derry': ['Maldron Hotel Derry', '23 – 24 Mar', 'gb/towerhotelderry.html'],
+    'Belfast': ['Ibis Belfast City Centre', '24 – 26 Mar', 'gb/ibis-belfast-city-centre.html'],
+    'Edimburgo': ['The Inn Place', '26 – 29 Mar'],
+    'York': ['DoubleTree by Hilton York', '29 – 31 Mar', 'gb/monkbar-hotel.html'],
+    'Londres': ['STG Hotel Oxford Street', '31 Mar – 4 Abr'],
+    'Bruselas · Base': ['Edville Studio Riverside', '4 – 7 Abr'],
+    'Ámsterdam · Base': ['Boutique Hotel', '7 – 11 Abr']
+  };
+  document.querySelectorAll('.phase-title').forEach(title => {
+    const city = title.textContent.trim();
+    const h = H[city];
+    if (!h) return;
+    const box = document.createElement('div');
+    box.className = 'hotel-box';
+    box.innerHTML = `<span>🏨 <strong>${h[0]}</strong> · ${h[1]}</span>` +
+      (h[2] ? `<a class="res-link" target="_blank" rel="noopener" href="${B + h[2]}">Ver en Booking</a>` : '');
+    title.closest('.phase-block').querySelector('.days-list').before(box);
+    if (city === 'Bruselas · Base') {
+      title.textContent = 'Gante · Base';
+      title.closest('section').querySelector('.s-title em').textContent = '3 Noches en Gante';
+    }
+  });
+  const set = (el, t) => { if (el) el.textContent = t; };
+  const day = (id, i, title, detail) => {
+    const r = document.querySelectorAll('#' + id + ' .day-row')[i];
+    if (!r) return;
+    set(r.querySelector('.day-title'), title);
+    set(r.querySelector('.day-detail'), detail);
+  };
+  day('belgica', 0, '🚄 Londres → Bruselas → Gante', 'Eurostar 8:16, llegada a Bruselas 11:12. Grand Place y centro, y luego tren a Gante (~30 min).');
+  day('belgica', 1, '🚂 Day trip a Brujas', 'Tren desde Gante (~30 min). Canales, Markt, Basílica de la Santa Sangre y Belfort. Vuelta a Gante.');
+  day('belgica', 2, 'Día en Gante', 'Graslei y Korenlei, Castillo de los Condes y catedral de San Bavón.');
+  day('belgica', 3, '🚄 Gante → Ámsterdam', 'NS International, salida 7:27.');
+  day('amsterdam', 0, '🚄 Llegada desde Gante · Canales, Leidseplein & De Pijp', 'Canales del centro, Leidseplein, De Pijp, Artis, Vondelpark y atardecer en NDSM Wharf.');
+  set(document.querySelector('#belgica .phase-transport'), '🚂 Tren');
+  document.querySelectorAll('.transfers-table tbody tr').forEach(tr => {
+    if (tr.querySelector('.td-route').textContent !== 'Bruselas → Ámsterdam') return;
+    set(tr.querySelector('.td-route'), 'Gante → Ámsterdam');
+    set(tr.querySelector('.td-op'), 'NS International · 7:27 · 7 Abril');
+    set(tr.querySelector('.td-mode'), '🚂 Tren');
+    set(tr.querySelector('.td-dur'), '—');
+    set(tr.querySelector('.td-price'), 'comprado');
+  });
+  const card = document.querySelector('#reservas .res-card');
+  if (card) {
+    set(card.querySelector('.res-badge'), '✅ Comprado');
+    set(card.querySelector('.res-route'), 'Londres → Bruselas · Gante → Ámsterdam');
+    set(card.querySelector('.res-body'), 'Pasajes de Eurostar y NS International ya comprados.');
+  }
+})();
+</script>
 </body>
 </html>
